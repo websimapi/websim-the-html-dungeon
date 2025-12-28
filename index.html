@@ -79,33 +79,23 @@
     <p>The door creaks open. A goblin guard is asleep on a chair, holding a shiny key. A weapon rack is nearby.</p>
 
     <div class="interaction-area">
-      <p>Choose your action:</p>
+      <p>Decide your move:</p>
 
-      <!-- Mechanics: RADIO HACK (Branching Logic) -->
-      <!-- All elements are siblings so CSS ~ combinator works for all -->
-      <div class="choice-container">
-        <!-- Hidden Inputs -->
-        <input type="radio" name="l2-choice" id="act-steal">
-        <input type="radio" name="l2-choice" id="act-attack">
-        <input type="radio" name="l2-choice" id="act-scream">
-        <input type="radio" name="l2-choice" id="act-dance">
-
-        <!-- Visible Labels acts as Buttons -->
-        <label for="act-steal" class="choice-btn">Steal Key</label>
-        <label for="act-attack" class="choice-btn">Attack Goblin</label>
-        <label for="act-scream" class="choice-btn">Scream</label>
-        <label for="act-dance" class="choice-btn">Interpretive Dance</label>
-
-        <!-- Conditional Outcomes -->
-        <div class="outcome success-outcome">
-          <p>✅ You quietly swipe the key.</p>
-          <button class="btn-primary" popovertarget="room-3">Unlock Door</button>
-        </div>
-
-        <div class="outcome fail-outcome">
-          <p>❌ The goblin wakes up!</p>
-          <button class="btn-primary" popovertarget="game-over-noise">Accept Fate</button>
-        </div>
+      <div class="puzzle-area">
+        <label for="action-2">Action:</label>
+        <!-- Mechanics: DATALIST INPUT (Free Input with Hints) -->
+        <input type="text" id="action-2" list="goblin-moves" pattern="Steal Key" placeholder="What do you do?" autocomplete="off" class="puzzle-input">
+        <datalist id="goblin-moves">
+          <option value="Steal Key">
+          <option value="Attack Goblin">
+          <option value="Scream">
+          <option value="Interpretive Dance">
+        </datalist>
+        
+        <div class="feedback">That seems like a bad idea...</div>
+        
+        <!-- Navigation -->
+        <button class="btn-primary next-btn" popovertarget="room-3">Unlock Door</button>
       </div>
     </div>
   </div>
