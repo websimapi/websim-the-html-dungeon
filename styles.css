@@ -228,6 +228,73 @@ summary:hover {
   opacity: 0;
 }
 
+/* RADIO CHOICE LOGIC (Level 2) */
+.choice-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: center;
+}
+
+.choice-container input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-btn {
+  display: block;
+  padding: 0.8rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.choice-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--secondary-color);
+}
+
+/* Highlight Selected Button */
+#act-steal:checked ~ label[for="act-steal"],
+#act-attack:checked ~ label[for="act-attack"],
+#act-scream:checked ~ label[for="act-scream"],
+#act-dance:checked ~ label[for="act-dance"] {
+  background: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: white;
+}
+
+/* Outcomes */
+.outcome {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: var(--radius);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.outcome p {
+  margin: 0 0 1rem 0;
+}
+
+/* Conditional Display based on Checked Radio */
+#act-steal:checked ~ .success-outcome {
+  display: block;
+}
+
+#act-attack:checked ~ .fail-outcome,
+#act-scream:checked ~ .fail-outcome,
+#act-dance:checked ~ .fail-outcome {
+  display: block;
+}
+
 /* Utility Buttons */
 .btn-large {
   font-size: 1.5rem;

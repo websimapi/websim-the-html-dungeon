@@ -57,7 +57,7 @@
       <label for="code-1">Enter Passcode:</label>
       <!-- Mechanics: INPUT VALIDATION (State Gate) -->
       <!-- CSS uses :valid to unlock the next button -->
-      <input type="text" id="code-1" pattern="2014" placeholder="????" autocomplete="off" class="puzzle-input" required>
+      <input type="text" id="code-1" pattern="2014" placeholder="????" autocomplete="off" class="puzzle-input">
       
       <div class="feedback">Incorrect code.</div>
       
@@ -79,28 +79,35 @@
     <p>The door creaks open. A goblin guard is asleep on a chair, holding a shiny key. A weapon rack is nearby.</p>
 
     <div class="interaction-area">
-      <!-- Mechanics: DATALIST (Choice) -->
-      <label for="action-choice">Choose your action:</label>
-      <input class="puzzle-input" list="actions" id="action-choice" placeholder="What will you do?" pattern="Steal Key\s*" required>
-      
-      <datalist id="actions">
-        <option value="Attack Goblin"></option>
-        <option value="Scream"></option>
-        <option value="Steal Key"></option>
-        <option value="Dance"></option>
-      </datalist>
+      <p>Choose your action:</p>
 
-      <div class="feedback hint-text">Use the exact command from the list.</div>
+      <!-- Mechanics: RADIO HACK (Branching Logic) -->
+      <!-- All elements are siblings so CSS ~ combinator works for all -->
+      <div class="choice-container">
+        <!-- Hidden Inputs -->
+        <input type="radio" name="l2-choice" id="act-steal">
+        <input type="radio" name="l2-choice" id="act-attack">
+        <input type="radio" name="l2-choice" id="act-scream">
+        <input type="radio" name="l2-choice" id="act-dance">
 
-      <!-- Branching Paths handled by CSS sibling logic is tricky for multiple buttons, 
-           so we use one input to gate the 'Success' button. 
-           Failure states are implicit (button stays disabled). -->
-           
-      <button class="btn-primary next-btn" popovertarget="room-3">Proceed silently...</button>
+        <!-- Visible Labels acts as Buttons -->
+        <label for="act-steal" class="choice-btn">Steal Key</label>
+        <label for="act-attack" class="choice-btn">Attack Goblin</label>
+        <label for="act-scream" class="choice-btn">Scream</label>
+        <label for="act-dance" class="choice-btn">Interpretive Dance</label>
+
+        <!-- Conditional Outcomes -->
+        <div class="outcome success-outcome">
+          <p>✅ You quietly swipe the key.</p>
+          <button class="btn-primary" popovertarget="room-3">Unlock Door</button>
+        </div>
+
+        <div class="outcome fail-outcome">
+          <p>❌ The goblin wakes up!</p>
+          <button class="btn-primary" popovertarget="game-over-noise">Accept Fate</button>
+        </div>
+      </div>
     </div>
-
-    <!-- Optional Dead End via Popover -->
-    <button class="btn-secondary" popovertarget="game-over-noise" style="margin-top: 1rem;">Make a loud noise</button>
   </div>
 
 
@@ -141,7 +148,7 @@
 
       <div class="puzzle-area">
         <label>Type the tag name (no brackets):</label>
-        <input type="text" pattern="mark" placeholder="tagname" class="puzzle-input" required>
+        <input type="text" pattern="mark" placeholder="tagname" class="puzzle-input">
         
         <button class="btn-primary next-btn" popovertarget="victory">Escape!</button>
       </div>
