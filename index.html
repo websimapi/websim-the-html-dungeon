@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The HTML Dungeon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Game Container -->
+  <div class="game-container">
+    <header class="title-screen">
+      <div class="logo">🏰</div>
+      <h1>The HTML Dungeon</h1>
+      <p class="subtitle">A Zero-JS Adventure</p>
+      <p class="instructions">Use your wits. Inspect elements. Input commands.</p>
+      
+      <button class="btn-primary btn-large" popovertarget="room-1">Enter the Dungeon</button>
+    </header>
+  </div>
+
+  <!-- LEVEL 1: THE CELL -->
+  <!-- Popover API acts as our Scene Manager -->
+  <div id="room-1" class="game-scene" popover="auto">
+    <div class="scene-header">
+      <span class="badge">Level 1</span>
+      <h2>The Stone Cell</h2>
+    </div>
+    
+    <div class="scene-visual">🧱⛓️🧱</div>
+    
+    <p>You wake up in a cold, damp cell. The iron door is locked tight. There is a small keypad next to it.</p>
+
+    <div class="interaction-area">
+      <!-- Mechanics: DETAILS (Inspection) -->
+      <details>
+        <summary>Inspect the dirty mattress</summary>
+        <div class="clue-box">
+          You find a scratched carving: 
+          <br>
+          <em>"The year HTML5 was released..."</em>
+          <br>
+          <small>(Hint: It was 2014)</small>
+        </div>
+      </details>
+
+      <details>
+        <summary>Inspect the door hinge</summary>
+        <div class="clue-box">
+          It's rusted shut. Brute force won't work.
+        </div>
+      </details>
+    </div>
+
+    <div class="puzzle-area">
+      <label for="code-1">Enter Passcode:</label>
+      <!-- Mechanics: INPUT VALIDATION (State Gate) -->
+      <!-- CSS uses :valid to unlock the next button -->
+      <input type="text" id="code-1" pattern="2014" placeholder="????" autocomplete="off" class="puzzle-input">
+      
+      <div class="feedback">Incorrect code.</div>
+      
+      <!-- Navigation -->
+      <button class="btn-primary next-btn" popovertarget="room-2">Unlock Door</button>
+    </div>
+  </div>
+
+
+  <!-- LEVEL 2: THE HALLWAY -->
+  <div id="room-2" class="game-scene" popover="auto">
+    <div class="scene-header">
+      <span class="badge">Level 2</span>
+      <h2>The Guarded Hall</h2>
+    </div>
+
+    <div class="scene-visual">🛡️😴🗝️</div>
+
+    <p>The door creaks open. A goblin guard is asleep on a chair, holding a shiny key. A weapon rack is nearby.</p>
+
+    <div class="interaction-area">
+      <!-- Mechanics: DATALIST (Choice) -->
+      <label for="action-choice">Choose your action:</label>
+      <input class="puzzle-input" list="actions" id="action-choice" placeholder="What will you do?" pattern="Steal Key">
+      
+      <datalist id="actions">
+        <option value="Attack Goblin"></option>
+        <option value="Scream"></option>
+        <option value="Steal Key"></option>
+        <option value="Dance"></option>
+      </datalist>
+
+      <div class="feedback hint-text">Use the exact command from the list.</div>
+
+      <!-- Branching Paths handled by CSS sibling logic is tricky for multiple buttons, 
+           so we use one input to gate the 'Success' button. 
+           Failure states are implicit (button stays disabled). -->
+           
+      <button class="btn-primary next-btn" popovertarget="room-3">Proceed silently...</button>
+    </div>
+
+    <!-- Optional Dead End via Popover -->
+    <button class="btn-secondary" popovertarget="game-over-noise" style="margin-top: 1rem;">Make a loud noise</button>
+  </div>
+
+
+  <!-- GAME OVER SCENE -->
+  <div id="game-over-noise" class="game-scene dead-end" popover="auto">
+    <h2>💀 Game Over</h2>
+    <div class="scene-visual">👹⚔️</div>
+    <p>The goblin woke up and wasn't happy about the noise. You were captured.</p>
+    <button class="btn-primary" popovertarget="room-1">Try Again</button>
+  </div>
+
+
+  <!-- LEVEL 3: THE FINAL GATE -->
+  <div id="room-3" class="game-scene" popover="auto">
+    <div class="scene-header">
+      <span class="badge">Level 3</span>
+      <h2>The Final Gate</h2>
+    </div>
+
+    <div class="scene-visual">⛩️✨🐉</div>
+
+    <p>You reached the exit! But a digital dragon blocks the path. It demands to know the element used to semantically highlight text.</p>
+
+    <div class="interaction-area">
+      <!-- Mechanics: Nested Details + Input -->
+      <details>
+        <summary>Consult your Adventurer's Handbook</summary>
+        <div class="clue-box">
+          <p>Common tags:</p>
+          <ul>
+            <li><code>&lt;b&gt;</code> - Bold (style)</li>
+            <li><code>&lt;strong&gt;</code> - Important</li>
+            <li><code>&lt;mark&gt;</code> - Highlighted</li>
+            <li><code>&lt;em&gt;</code> - Emphasis</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="puzzle-area">
+        <label>Type the tag name (no brackets):</label>
+        <input type="text" pattern="mark" placeholder="tagname" class="puzzle-input">
+        
+        <button class="btn-primary next-btn" popovertarget="victory">Escape!</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- VICTORY SCENE -->
+  <div id="victory" class="game-scene victory-scene" popover="auto">
+    <h1>🎉 Freedom! 🎉</h1>
+    <div class="scene-visual">☀️🌲🏠</div>
+    <p>You have escaped the HTML Dungeon using only native browser features.</p>
+    <p>No JavaScript was executed to render these rooms or process your logic.</p>
+    
+    <div style="margin-top: 2rem;">
+      <a href="https://www.htmhell.dev" target="_blank" class="btn-secondary">Back to HTMHell</a>
+      <button class="btn-primary" popovertarget="room-1" style="margin-top: 1rem;">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
