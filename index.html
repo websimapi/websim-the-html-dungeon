@@ -80,92 +80,58 @@
 
     <div class="interaction-area">
       <p>Decide your move:</p>
+      <div class="clue-box">
+        <strong>Objective:</strong> Get the key without waking the guard.
+      </div>
 
-      <!-- Mechanics: RADIO BUTTON BRANCHING -->
-      <!-- We switched to Radios to allow distinct outcomes for every choice without JS -->
-      <div class="branch-container">
+      <!-- Mechanics: AUTOCOMPLETE BRANCHING -->
+      <!-- Input validation drives the outcome. Correct = Success Btn, Incorrect = Fail Btn -->
+      <div class="puzzle-area">
+        <label for="action-input">Command:</label>
         
-        <!-- Branch 1: Steal (Success) -->
-        <div class="choice-wrapper">
-          <input type="radio" name="r2-action" id="opt-steal" class="branch-trigger">
-          <label for="opt-steal" class="choice-btn">Steal Key</label>
-          <div class="outcome success-outcome">
-            <p>You creep forward...</p>
-            <p>Success! You swiped the key without waking him.</p>
-            <button class="btn-primary" popovertarget="room-3">Unlock Door</button>
-          </div>
-        </div>
+        <!-- The Datalist acts as our "Menu" -->
+        <datalist id="r2-actions">
+          <option value="Steal Key">
+          <option value="Attack Goblin">
+          <option value="Scream Loudly">
+          <option value="Interpretive Dance">
+        </datalist>
 
-        <!-- Branch 2: Attack (Failure) -->
-        <div class="choice-wrapper">
-          <input type="radio" name="r2-action" id="opt-attack" class="branch-trigger">
-          <label for="opt-attack" class="choice-btn">Attack Goblin</label>
-          <div class="outcome">
-            <p>You reach for a weapon on the rack...</p>
-            <button class="btn-primary btn-danger" popovertarget="death-combat">Charge!</button>
-          </div>
-        </div>
+        <!-- The Input -->
+        <!-- Pattern matches ONLY the correct action -->
+        <input 
+          type="text" 
+          id="action-input" 
+          list="r2-actions" 
+          pattern="Steal Key" 
+          placeholder="Select or type action..." 
+          class="puzzle-input" 
+          autocomplete="off"
+        >
+        
+        <!-- Branch A: Success (Visible only if :valid) -->
+        <button class="btn-primary branch-btn btn-success" popovertarget="room-3">
+          ✅ Execute: Sneak & Grab
+        </button>
 
-        <!-- Branch 3: Scream (Failure) -->
-        <div class="choice-wrapper">
-          <input type="radio" name="r2-action" id="opt-scream" class="branch-trigger">
-          <label for="opt-scream" class="choice-btn">Scream</label>
-          <div class="outcome">
-            <p>You take a deep breath...</p>
-            <button class="btn-primary btn-danger" popovertarget="death-noise">YELL!</button>
-          </div>
-        </div>
-
-        <!-- Branch 4: Dance (Weird) -->
-        <div class="choice-wrapper">
-          <input type="radio" name="r2-action" id="opt-dance" class="branch-trigger">
-          <label for="opt-dance" class="choice-btn">Interpretive Dance</label>
-          <div class="outcome">
-            <p>You begin to gyrate rhythmically...</p>
-            <button class="btn-primary" popovertarget="scene-dance">Perform</button>
-          </div>
-        </div>
+        <!-- Branch B: Failure (Visible only if :invalid + typed) -->
+        <button class="btn-primary branch-btn btn-fail" popovertarget="death-generic">
+          ❌ Execute: Attempt Action
+        </button>
 
       </div>
     </div>
   </div>
 
 
-  <!-- BRANCH SCENE: DEATH BY COMBAT -->
-  <div id="death-combat" class="game-scene dead-end" popover="auto">
+  <!-- BRANCH SCENE: GENERIC DEATH -->
+  <div id="death-generic" class="game-scene dead-end" popover="auto">
     <h2>💀 Game Over</h2>
-    <div class="scene-visual">⚔️🩸🤕</div>
-    <p>You charged the goblin, but he was lighter sleeper than he looked!</p> 
-    <p>He parried your attack and... well, let's just say you are now part of the dungeon decor.</p>
+    <div class="scene-visual">😵💫🚫</div>
+    <p>That... was not the right move.</p> 
+    <p>The goblin woke up instantly. Whether by sword, scream, or dance, your adventure ends here.</p>
+    <p><em>(Hint: Try to be more subtle next time.)</em></p>
     <button class="btn-primary" popovertarget="room-1">Respawn</button>
-  </div>
-
-  <!-- BRANCH SCENE: DEATH BY NOISE -->
-  <div id="death-noise" class="game-scene dead-end" popover="auto">
-    <h2>💀 Game Over</h2>
-    <div class="scene-visual">📢👹⛓️</div>
-    <p>You screamed at the top of your lungs.</p>
-    <p>The goblin woke up instantly, summoned 5 friends, and threw you back in the cell.</p>
-    <button class="btn-primary" popovertarget="room-1">Respawn</button>
-  </div>
-
-  <!-- BRANCH SCENE: THE DANCE -->
-  <div id="scene-dance" class="game-scene" popover="auto" style="border-color: #d63384;">
-    <div class="scene-header">
-      <span class="badge" style="background: #d63384;">Bonus Scene</span>
-      <h2>The Performance</h2>
-    </div>
-    <div class="scene-visual">💃🕺🎶</div>
-    <p>The goblin wakes up, confused. He watches your moves with intense focus.</p>
-    <p>He wipes a tear from his eye, tosses a gold coin at your feet, and goes back to sleep.</p>
-    
-    <div class="interaction-area">
-      <div class="clue-box" style="text-align:center; color: gold;">
-        You gained: <strong>Goblin Gold</strong> (It's just chocolate)
-      </div>
-      <p>The key is still on his belt.</p>
-      <button class="btn-primary" popovertarget="room-2">Sneak Back</button>
-    </div>
   </div>
 
 

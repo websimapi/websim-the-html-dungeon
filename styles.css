@@ -228,6 +228,38 @@ summary:hover {
   opacity: 0;
 }
 
+/* DUAL BUTTON LOGIC (For Branching Inputs) */
+/* Initially hide both branching buttons */
+.branch-btn {
+  display: none;
+  width: 100%;
+  margin-top: 1rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* If valid (Match), show Success button */
+.puzzle-input:valid ~ .btn-success {
+  display: block;
+}
+
+/* If invalid AND typed in (Mismatch), show Fail button */
+.puzzle-input:not(:placeholder-shown):invalid ~ .btn-fail {
+  display: block;
+  background-color: var(--accent-color);
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Hide the standard feedback if we are using the button toggle method */
+.puzzle-input:not(:placeholder-shown):invalid ~ .feedback-branch {
+  display: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
 /* BRANCHING LOGIC STYLES */
 
 .branch-container {
