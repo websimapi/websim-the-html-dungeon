@@ -59,7 +59,7 @@
       <!-- CSS uses :valid to unlock the next button -->
       <input type="text" id="code-1" pattern="2014" placeholder="????" autocomplete="off" class="puzzle-input" required>
       
-      <div class="feedback">The door is locked.</div>
+      <div class="feedback">Incorrect code.</div>
       
       <!-- Navigation -->
       <button class="btn-primary next-btn" popovertarget="room-2">Unlock Door</button>
@@ -81,7 +81,7 @@
     <div class="interaction-area">
       <!-- Mechanics: DATALIST (Choice) -->
       <label for="action-choice">Choose your action:</label>
-      <input class="puzzle-input" list="actions" id="action-choice" placeholder="What will you do?" pattern="Steal Key.*" required>
+      <input class="puzzle-input" list="actions" id="action-choice" placeholder="What will you do?" pattern="Steal Key\s*" required>
       
       <datalist id="actions">
         <option value="Attack Goblin"></option>
@@ -90,7 +90,7 @@
         <option value="Dance"></option>
       </datalist>
 
-      <div class="feedback hint-text">The goblin still guards the key.</div>
+      <div class="feedback hint-text">Use the exact command from the list.</div>
 
       <!-- Branching Paths handled by CSS sibling logic is tricky for multiple buttons, 
            so we use one input to gate the 'Success' button. 
